@@ -1,0 +1,8 @@
+# SMARTSTEP CARE Python Requirements
+# This project uses Python 3.10+ standard library modules only:
+# - http.server (web server and REST API)
+# - sqlite3 (local SQLite database)
+# - urllib.request (Gemini REST API client)
+# - json, os, re, threading, uuid, datetime
+#
+# No third-party pip packages are required to run SMARTSTEP CARE.

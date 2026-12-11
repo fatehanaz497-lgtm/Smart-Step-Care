@@ -1,0 +1,588 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SMARTSTEP CARE — Sense. Remember. Move Safely.</title>
+    <meta
+      name="description"
+      content="Sense. Remember. Move Safely. A beginner-friendly Python multi-agent assistive application for daily routines, personal memory, voice control, and SmartStep footwear safety."
+    />
+    <meta property="og:title" content="SMARTSTEP CARE" />
+    <meta
+      property="og:description"
+      content="Sense. Remember. Move Safely. Multi-agent AI assistive application for daily routines, personal memory, and SmartStep footwear safety."
+    />
+    <meta property="og:type" content="website" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Plus+Jakarta+Sans:wght@600;700&family=Public+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+
+    <div class="app-shell">
+      <!-- Accessible Left Navigation Sidebar -->
+      <aside class="sidebar" id="sidebar" aria-label="Primary sections">
+        <div class="sidebar-brand">
+          <div class="brand-mark" aria-hidden="true">SC</div>
+          <div>
+            <div class="brand-name">SMARTSTEP CARE</div>
+            <div class="brand-tagline">Sense. Remember. Move Safely.</div>
+          </div>
+        </div>
+
+        <nav class="sidebar-nav" aria-label="Main navigation">
+          <button type="button" class="nav-btn is-active" data-section="dashboard" aria-current="page">
+            <span class="nav-icon" aria-hidden="true">&#9635;</span>
+            <span>Dashboard</span>
+          </button>
+          <button type="button" class="nav-btn" data-section="voice">
+            <span class="nav-icon" aria-hidden="true">&#9742;</span>
+            <span>AI Voice Assistant</span>
+          </button>
+          <button type="button" class="nav-btn" data-section="routine">
+            <span class="nav-icon" aria-hidden="true">&#9745;</span>
+            <span>Daily Routine</span>
+          </button>
+          <button type="button" class="nav-btn" data-section="memory">
+            <span class="nav-icon" aria-hidden="true">&#9998;</span>
+            <span>Personal Memory</span>
+          </button>
+          <button type="button" class="nav-btn" data-section="footwear">
+            <span class="nav-icon" aria-hidden="true">&#9881;</span>
+            <span>Smart Footwear</span>
+          </button>
+          <button type="button" class="nav-btn" data-section="safety">
+            <span class="nav-icon" aria-hidden="true">&#9888;</span>
+            <span>Safety Status</span>
+          </button>
+          <button type="button" class="nav-btn" data-section="activity">
+            <span class="nav-icon" aria-hidden="true">&#9776;</span>
+            <span>Agent Activity</span>
+          </button>
+        </nav>
+
+        <div class="sidebar-footer">
+          <label class="toggle-row" for="auto-speak-toggle">
+            <input type="checkbox" id="auto-speak-toggle" checked />
+            <span>Auto-Speak Replies</span>
+          </label>
+          <p class="sidebar-note">Local SQLite Storage · Python Multi-Agent Backend</p>
+        </div>
+      </aside>
+
+      <div class="sidebar-backdrop" id="sidebar-backdrop" hidden></div>
+
+      <!-- Main Workspace -->
+      <div class="workspace">
+        <!-- Three-Zone Top Bar -->
+        <header class="topbar">
+          <div class="topbar-left">
+            <button
+              type="button"
+              class="menu-toggle"
+              id="menu-toggle"
+              aria-label="Open navigation menu"
+              aria-expanded="false"
+            >
+              Menu
+            </button>
+            <h1 class="topbar-title" id="topbar-section-title">Dashboard</h1>
+          </div>
+
+          <nav class="topbar-links" aria-label="Quick sections">
+            <button type="button" class="topbar-link" data-section="routine">Routine</button>
+            <button type="button" class="topbar-link" data-section="memory">Memory</button>
+            <button type="button" class="topbar-link" data-section="footwear">Footwear</button>
+            <button type="button" class="topbar-link" data-section="activity">Activity</button>
+          </nav>
+
+          <div class="topbar-action">
+            <button type="button" class="btn btn-teal" id="topbar-voice-btn">
+              Ask Assistant
+            </button>
+          </div>
+        </header>
+
+        <div id="sr-announcer" class="sr-only" aria-live="polite"></div>
+
+        <main id="main-content" class="main-content" tabindex="-1">
+          <!-- 1. DASHBOARD SECTION -->
+          <section id="section-dashboard" class="view-section is-visible" aria-labelledby="dash-heading">
+            <div class="hero-panel">
+              <div class="hero-copy">
+                <p class="kicker-text">Assistive Multi-Agent Care · Voice-First &amp; Accessible</p>
+                <h2 id="dash-heading" class="hero-title">Welcome to SMARTSTEP CARE</h2>
+                <p class="hero-desc">
+                  Manage your daily schedule, save personal reminders, and check SmartStep footwear
+                  safety guidance using simple voice or text requests.
+                </p>
+                <form id="dashboard-quick-form" class="quick-ask-form">
+                  <label for="dashboard-quick-input" class="sr-only">Ask SmartStep Care</label>
+                  <input
+                    id="dashboard-quick-input"
+                    type="text"
+                    class="text-input"
+                    placeholder="Try: 'I completed breakfast' or 'Where did I put my keys?'"
+                  />
+                  <button type="submit" class="btn btn-navy">Send to Supervisor</button>
+                  <button type="button" class="btn btn-outline" id="dashboard-speak-summary">
+                    Speak Summary
+                  </button>
+                </form>
+              </div>
+              <div class="hero-media">
+                <img
+                  src="/src/assets/images/smartstep_footwear_1796979048620.jpg"
+                  alt="SmartStep assistive walking shoe in deep navy and white with teal sensors"
+                  class="footwear-photo"
+                  referrerpolicy="no-referrer"
+                />
+                <p class="media-caption">SmartStep Footwear Concept · Simulated Demo Ready</p>
+              </div>
+            </div>
+
+            <!-- 4-Column Summary KPI Strip -->
+            <div class="kpi-grid" aria-label="Daily overview metrics">
+              <div class="panel kpi-card">
+                <div class="kpi-label">Pending Tasks</div>
+                <div class="kpi-value tabular-nums" id="kpi-pending">0</div>
+                <div class="kpi-meta">Scheduled for today</div>
+              </div>
+              <div class="panel kpi-card">
+                <div class="kpi-label">Completed Tasks</div>
+                <div class="kpi-value tabular-nums" id="kpi-completed">0</div>
+                <div class="kpi-meta">Logged in SQLite</div>
+              </div>
+              <div class="panel kpi-card">
+                <div class="kpi-label">Saved Memories</div>
+                <div class="kpi-value tabular-nums" id="kpi-notes">0</div>
+                <div class="kpi-meta">Personal notes stored</div>
+              </div>
+              <div class="panel kpi-card">
+                <div class="kpi-label">Footwear Safety</div>
+                <div class="kpi-value kpi-status-text" id="kpi-safety">Safe</div>
+                <div class="kpi-meta" id="kpi-battery">Simulated Demo · 84% Battery</div>
+              </div>
+            </div>
+
+            <div class="split-grid">
+              <div class="panel">
+                <div class="panel-header">
+                  <h3>Upcoming Routine Tasks</h3>
+                  <button type="button" class="btn btn-sm btn-outline" data-section="routine">
+                    Open Routine
+                  </button>
+                </div>
+                <ul id="dashboard-pending-list" class="clean-list"></ul>
+              </div>
+
+              <div class="panel">
+                <div class="panel-header">
+                  <h3>Recent Memory Notes</h3>
+                  <button type="button" class="btn btn-sm btn-outline" data-section="memory">
+                    Open Memory
+                  </button>
+                </div>
+                <ul id="dashboard-notes-list" class="clean-list"></ul>
+              </div>
+            </div>
+          </section>
+
+          <!-- 2. AI VOICE ASSISTANT SECTION -->
+          <section id="section-voice" class="view-section" aria-labelledby="voice-heading" hidden>
+            <div class="panel">
+              <div class="panel-header">
+                <div>
+                  <h2 id="voice-heading">AI Voice Assistant</h2>
+                  <p class="section-sub">
+                    Every message is received by the Supervisor Agent and routed to the right Python specialist.
+                  </p>
+                </div>
+              </div>
+
+              <div class="voice-controls" role="group" aria-label="Voice controls">
+                <button type="button" class="btn btn-teal btn-lg" id="btn-start-listening">
+                  Start Listening
+                </button>
+                <button type="button" class="btn btn-navy btn-lg" id="btn-stop-listening" disabled>
+                  Stop Listening
+                </button>
+                <button type="button" class="btn btn-outline btn-lg" id="btn-speak-response">
+                  Speak Response
+                </button>
+                <button type="button" class="btn btn-outline btn-lg" id="btn-repeat-response">
+                  Repeat Response
+                </button>
+              </div>
+
+              <div class="voice-status-bar" id="voice-status-bar" aria-live="polite">
+                Microphone ready. Click "Start Listening" to speak or type your message below.
+              </div>
+
+              <form id="assistant-chat-form" class="chat-form">
+                <label for="assistant-input" class="field-label">Type your request</label>
+                <div class="chat-input-row">
+                  <input
+                    id="assistant-input"
+                    type="text"
+                    class="text-input text-input-lg"
+                    placeholder="Ask about your tasks, saved memories, or SmartStep safety..."
+                    required
+                  />
+                  <button type="submit" class="btn btn-navy btn-lg" id="btn-send-chat">
+                    Send Request
+                  </button>
+                </div>
+              </form>
+
+              <div class="example-prompts" aria-label="Quick example requests">
+                <span class="example-label">Try an example:</span>
+                <button type="button" class="btn-example" data-prompt="Add evening walk at 5:30 PM.">
+                  Add evening walk at 5:30 PM
+                </button>
+                <button type="button" class="btn-example" data-prompt="I completed breakfast.">
+                  I completed breakfast
+                </button>
+                <button type="button" class="btn-example" data-prompt="Remember that I put my keys in the bedroom drawer.">
+                  Save keys in bedroom drawer
+                </button>
+                <button type="button" class="btn-example" data-prompt="Where did I put my keys?">
+                  Where did I put my keys?
+                </button>
+                <button type="button" class="btn-example" data-prompt="Explain obstacle detection.">
+                  Explain obstacle detection
+                </button>
+                <button type="button" class="btn-example" data-prompt="How does SmartStep Care work?">
+                  How does SmartStep Care work?
+                </button>
+              </div>
+            </div>
+
+            <div class="panel">
+              <div class="panel-header">
+                <h3>Conversation &amp; Agent Responses</h3>
+                <button type="button" class="btn btn-sm btn-outline" id="btn-clear-chat">
+                  Clear Chat
+                </button>
+              </div>
+              <div id="chat-messages" class="chat-stream" aria-live="polite"></div>
+            </div>
+          </section>
+
+          <!-- 3. DAILY ROUTINE SECTION -->
+          <section id="section-routine" class="view-section" aria-labelledby="routine-heading" hidden>
+            <div class="panel">
+              <div class="panel-header">
+                <div>
+                  <h2 id="routine-heading">Daily Routine</h2>
+                  <p class="section-sub">
+                    Add, complete, or manage your daily tasks. You can also say "I completed breakfast" in the AI Voice Assistant.
+                  </p>
+                </div>
+              </div>
+
+              <form id="add-task-form" class="inline-form">
+                <div class="form-field grow">
+                  <label for="task-title-input" class="field-label">Task Name</label>
+                  <input
+                    id="task-title-input"
+                    type="text"
+                    class="text-input"
+                    placeholder="e.g., Drink water or Take afternoon walk"
+                    required
+                  />
+                </div>
+                <div class="form-field">
+                  <label for="task-time-input" class="field-label">Scheduled Time</label>
+                  <input
+                    id="task-time-input"
+                    type="text"
+                    class="text-input"
+                    placeholder="e.g., 08:00 AM"
+                  />
+                </div>
+                <div class="form-field grow">
+                  <label for="task-notes-input" class="field-label">Notes (Optional)</label>
+                  <input
+                    id="task-notes-input"
+                    type="text"
+                    class="text-input"
+                    placeholder="Short reminder detail"
+                  />
+                </div>
+                <div class="form-field form-submit">
+                  <button type="submit" class="btn btn-teal">Add Task</button>
+                </div>
+              </form>
+            </div>
+
+            <div class="panel">
+              <div class="panel-header">
+                <h3>Task List</h3>
+                <div class="segmented-tabs" role="tablist" aria-label="Filter tasks by status">
+                  <button type="button" class="seg-btn is-active" data-task-filter="all" role="tab" aria-selected="true">
+                    All Tasks
+                  </button>
+                  <button type="button" class="seg-btn" data-task-filter="pending" role="tab" aria-selected="false">
+                    Pending
+                  </button>
+                  <button type="button" class="seg-btn" data-task-filter="completed" role="tab" aria-selected="false">
+                    Completed
+                  </button>
+                </div>
+              </div>
+              <div id="routine-task-list" class="task-list"></div>
+            </div>
+
+            <div class="panel">
+              <div class="panel-header">
+                <h3>Task History</h3>
+                <span class="meta-text">Recorded in SQLite task_history table</span>
+              </div>
+              <ul id="task-history-list" class="clean-list"></ul>
+            </div>
+          </section>
+
+          <!-- 4. PERSONAL MEMORY SECTION -->
+          <section id="section-memory" class="view-section" aria-labelledby="memory-heading" hidden>
+            <div class="panel">
+              <div class="panel-header">
+                <div>
+                  <h2 id="memory-heading">Personal Memory</h2>
+                  <p class="section-sub">
+                    Save where you put important items, reminders, and personal notes. Stored locally in SQLite without RAG.
+                  </p>
+                </div>
+              </div>
+
+              <form id="add-note-form" class="inline-form">
+                <div class="form-field">
+                  <label for="note-title-input" class="field-label">Memory Title</label>
+                  <input
+                    id="note-title-input"
+                    type="text"
+                    class="text-input"
+                    placeholder="e.g., House Keys"
+                    required
+                  />
+                </div>
+                <div class="form-field">
+                  <label for="note-category-input" class="field-label">Category</label>
+                  <select id="note-category-input" class="text-input">
+                    <option value="object">Object Location</option>
+                    <option value="reminder">Reminder</option>
+                    <option value="personal">Personal Note</option>
+                  </select>
+                </div>
+                <div class="form-field grow">
+                  <label for="note-content-input" class="field-label">What to Remember</label>
+                  <input
+                    id="note-content-input"
+                    type="text"
+                    class="text-input"
+                    placeholder="e.g., I put my keys in the bedroom drawer."
+                    required
+                  />
+                </div>
+                <div class="form-field form-submit">
+                  <button type="submit" class="btn btn-teal">Save Memory</button>
+                </div>
+              </form>
+            </div>
+
+            <div class="panel">
+              <div class="panel-header">
+                <h3>Saved Memories</h3>
+                <div class="search-box">
+                  <label for="memory-search-input" class="sr-only">Search saved memories</label>
+                  <input
+                    id="memory-search-input"
+                    type="search"
+                    class="text-input"
+                    placeholder="Search saved notes..."
+                  />
+                </div>
+              </div>
+              <div id="memory-notes-list" class="memory-grid"></div>
+            </div>
+          </section>
+
+          <!-- 5. SMART FOOTWEAR DEMO SECTION -->
+          <section id="section-footwear" class="view-section" aria-labelledby="footwear-heading" hidden>
+            <div class="notice-banner" role="note">
+              <strong>Simulated Demo Mode:</strong> All SmartStep footwear sensor readings below are
+              simulated for academic demonstration. No physical ESP32 hardware is connected.
+            </div>
+
+            <div class="panel">
+              <div class="panel-header">
+                <div>
+                  <h2 id="footwear-heading">Smart Footwear Demo</h2>
+                  <p class="section-sub">
+                    Select a walking scenario to inspect how SmartStep sensors respond and update safety status.
+                  </p>
+                </div>
+              </div>
+
+              <div class="scenario-bar" id="scenario-buttons" role="group" aria-label="Demo scenarios"></div>
+
+              <div class="footwear-layout">
+                <div class="footwear-diagram-wrap">
+                  <svg
+                    id="footwear-svg"
+                    viewBox="0 0 360 320"
+                    class="footwear-svg"
+                    role="img"
+                    aria-label="Interactive diagram of SmartStep footwear ultrasonic, pressure, and motion sensors"
+                  >
+                    <!-- Front Ultrasonic Arc -->
+                    <path id="svg-arc-front" d="M 120 55 Q 180 20 240 55" fill="none" stroke="#0F766E" stroke-width="5" stroke-linecap="round" />
+                    <text id="svg-txt-front" x="180" y="24" text-anchor="middle" class="svg-label">Front: 240 cm</text>
+
+                    <!-- Left Ultrasonic Arc -->
+                    <path id="svg-arc-left" d="M 75 110 Q 40 165 75 220" fill="none" stroke="#0F766E" stroke-width="5" stroke-linecap="round" />
+                    <text id="svg-txt-left" x="52" y="100" text-anchor="middle" class="svg-label">Left: 185 cm</text>
+
+                    <!-- Right Ultrasonic Arc -->
+                    <path id="svg-arc-right" d="M 285 110 Q 320 165 285 220" fill="none" stroke="#0F766E" stroke-width="5" stroke-linecap="round" />
+                    <text id="svg-txt-right" x="308" y="100" text-anchor="middle" class="svg-label">Right: 190 cm</text>
+
+                    <!-- Assistive Shoe Sole Silhouette -->
+                    <path
+                      d="M 145 75 C 165 65, 200 65, 215 80 C 232 98, 232 145, 224 185 C 218 215, 224 250, 208 272 C 194 288, 162 288, 150 270 C 136 248, 144 210, 138 180 C 130 142, 128 92, 145 75 Z"
+                      fill="#0B1D3A"
+                      stroke="#D6E6F5"
+                      stroke-width="3"
+                    />
+                    <!-- Toe Ultrasonic Module -->
+                    <rect x="164" y="72" width="32" height="10" rx="4" fill="#14B8A6" />
+                    <!-- Side Modules -->
+                    <rect x="131" y="145" width="8" height="28" rx="3" fill="#14B8A6" />
+                    <rect x="221" y="145" width="8" height="28" rx="3" fill="#14B8A6" />
+                    <!-- Sole Pressure Pad -->
+                    <ellipse cx="180" cy="140" rx="26" ry="30" fill="#1E3A63" stroke="#60A5FA" stroke-width="2" />
+                    <ellipse cx="180" cy="240" rx="22" ry="24" fill="#1E3A63" stroke="#60A5FA" stroke-width="2" />
+                    <text x="180" y="144" text-anchor="middle" class="svg-inner">FORE</text>
+                    <text x="180" y="244" text-anchor="middle" class="svg-inner">HEEL</text>
+                    <!-- Motion / Battery Core -->
+                    <text id="svg-txt-battery" x="180" y="196" text-anchor="middle" class="svg-battery">84% BAT</text>
+                  </svg>
+                </div>
+
+                <div class="sensor-grid" aria-label="Simulated footwear sensor metrics">
+                  <div class="sensor-tile">
+                    <div class="sensor-label">Front Obstacle Distance</div>
+                    <div class="sensor-val tabular-nums" id="val-front">--</div>
+                  </div>
+                  <div class="sensor-tile">
+                    <div class="sensor-label">Left Obstacle Distance</div>
+                    <div class="sensor-val tabular-nums" id="val-left">--</div>
+                  </div>
+                  <div class="sensor-tile">
+                    <div class="sensor-label">Right Obstacle Distance</div>
+                    <div class="sensor-val tabular-nums" id="val-right">--</div>
+                  </div>
+                  <div class="sensor-tile">
+                    <div class="sensor-label">Pressure Status</div>
+                    <div class="sensor-val" id="val-pressure">--</div>
+                  </div>
+                  <div class="sensor-tile">
+                    <div class="sensor-label">Motion Status</div>
+                    <div class="sensor-val" id="val-motion">--</div>
+                  </div>
+                  <div class="sensor-tile">
+                    <div class="sensor-label">Battery Status</div>
+                    <div class="sensor-val tabular-nums" id="val-battery">--</div>
+                  </div>
+                  <div class="sensor-tile sensor-tile-wide">
+                    <div class="sensor-label">Simulated Safety Status</div>
+                    <div class="sensor-val" id="val-safety">--</div>
+                    <p class="sensor-guidance" id="val-guidance">--</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- 6. SAFETY STATUS SECTION -->
+          <section id="section-safety" class="view-section" aria-labelledby="safety-heading" hidden>
+            <div class="panel">
+              <div class="panel-header">
+                <div>
+                  <h2 id="safety-heading">Safety Status &amp; Guidance</h2>
+                  <p class="section-sub">
+                    Clear obstacle alert status and walking safety rules from Simulated Demo Mode.
+                  </p>
+                </div>
+                <button type="button" class="btn btn-teal" id="btn-ask-safety-agent">
+                  Ask Safety Agent to Analyze
+                </button>
+              </div>
+
+              <div class="safety-summary-box" id="safety-summary-box">
+                <div class="safety-badge-row">
+                  <span class="safety-indicator" id="safety-status-label">Safe - Clear Path</span>
+                  <span class="meta-text" id="safety-scenario-meta">Scenario: Normal Walking · Simulated Demo Mode</span>
+                </div>
+                <p class="safety-guidance-text" id="safety-guidance-text"></p>
+              </div>
+
+              <div id="safety-agent-output" class="agent-inline-reply" hidden></div>
+            </div>
+
+            <div class="split-grid">
+              <div class="panel">
+                <h3>Alert Threshold Guide</h3>
+                <ul class="guide-list">
+                  <li><strong>Front Obstacle Alert:</strong> Triggers below <span class="mono">60 cm</span> to warn of steps, walls, or objects directly ahead.</li>
+                  <li><strong>Left &amp; Right Alerts:</strong> Trigger below <span class="mono">50 cm</span> to help keep safe side clearance.</li>
+                  <li><strong>Low Battery Alert:</strong> Triggers at <span class="mono">20%</span> or lower so you recharge before going outdoors.</li>
+                </ul>
+              </div>
+              <div class="panel">
+                <h3>How SmartStep Sensors Work</h3>
+                <ul class="guide-list">
+                  <li><strong>Ultrasonic Sensors:</strong> Measure distance in centimeters using sound reflection ahead and beside each step.</li>
+                  <li><strong>Insole Pressure Pads:</strong> Observe heel and forefoot balance to detect steady walking or stopping.</li>
+                  <li><strong>Motion Tracking:</strong> Checks walking pace so guidance stays clear and calm.</li>
+                </ul>
+              </div>
+            </div>
+          </section>
+
+          <!-- 7. AGENT ACTIVITY SECTION -->
+          <section id="section-activity" class="view-section" aria-labelledby="activity-heading" hidden>
+            <div class="panel">
+              <div class="panel-header">
+                <div>
+                  <h2 id="activity-heading">Agent Activity</h2>
+                  <p class="section-sub">
+                    Real-time trace of actual Supervisor routing, Specialized Agent selection, and Python functions executed.
+                  </p>
+                </div>
+                <div class="header-actions">
+                  <button type="button" class="btn btn-sm btn-outline" id="btn-refresh-activity">
+                    Refresh
+                  </button>
+                  <button type="button" class="btn btn-sm btn-outline" id="btn-clear-activity">
+                    Clear Log
+                  </button>
+                </div>
+              </div>
+
+              <div id="agent-activity-feed" class="activity-feed"></div>
+            </div>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <script src="/static/app.js" defer></script>
+  </body>
+</html>

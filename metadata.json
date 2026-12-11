@@ -1,0 +1,6 @@
+{
+  "name": "SMARTSTEP CARE",
+  "description": "Sense. Remember. Move Safely. A Python multi-agent AI assistive application for daily routines, personal memory, voice interaction, and SmartStep assistive footwear safety.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
